@@ -52,6 +52,9 @@ class Señales(QObject):
 class Tarea(QRunnable):
     def __init__(self, fn, *args):
         super().__init__()
+        # Qt no debe borrar la tarea por su cuenta: Python la sigue usando
+        # (si no, cierre inesperado al terminar, sobre todo en Windows).
+        self.setAutoDelete(False)
         self.fn, self.args = fn, args
         self.s = Señales()
 

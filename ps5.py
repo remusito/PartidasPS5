@@ -223,7 +223,10 @@ class FTP:
             self.f.retrbinary(f"RETR {remoto}", fh.write)
 
     def borrar(self, ruta):
-        self.f.delete(ruta)
+        # El FTP de la PS5 contesta "226 File deleted" (ftplib solo acepta 250/200)
+        resp = self.f.sendcmd(f"DELE {ruta}")
+        if not resp.startswith("2"):
+            raise ftplib.error_reply(resp)
 
     def bajar_arbol(self, remoto, local, aviso=None):
         os.makedirs(local, exist_ok=True)

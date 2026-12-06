@@ -175,6 +175,18 @@ preparar()
 threading.Thread(target=servidor_payload, daemon=True).start()
 auth = DummyAuthorizer()
 auth.add_anonymous(str(R), perm="elradfmwMT")
-h = FTPHandler
+
+
+class ComoPS5(FTPHandler):
+    """El FTP de la PS5 contesta 226 al borrar (no 250)."""
+
+    def respond(self, resp, logfun=None):
+        if resp.startswith("250 File removed"):
+            resp = "226 File deleted"
+        super().respond(resp, logfun) if logfun else super().respond(resp)
+
+
+h = ComoPS5
 h.authorizer = auth
+h.passive_ports = range(60000, 60011)  # fijos, para poder reenviarlos al móvil con adb reverse
 FTPServer(("127.0.0.1", 2121), h).serve_forever()

@@ -613,7 +613,24 @@ class Ventana(QMainWindow):
         e.accept()
 
 
+def activar_registro():
+    """Errores y cierres inesperados a registro.txt (en el .exe no hay consola)."""
+    import faulthandler
+    try:
+        CONFIG.parent.mkdir(parents=True, exist_ok=True)
+        f = open(CONFIG.parent / "registro.txt", "a", buffering=1, encoding="utf-8")
+    except OSError:
+        return
+    f.write(f"\n=== {datetime.now():%Y-%m-%d %H:%M:%S} Partidas PS5 ({sys.platform}) ===\n")
+    faulthandler.enable(f, all_threads=True)
+    if sys.stderr is None or getattr(sys, "frozen", False):
+        sys.stderr = f
+        sys.stdout = f
+    activar_registro.f = f  # que no se cierre
+
+
 def main():
+    activar_registro()
     app = QApplication(sys.argv)
     app.setApplicationName("Partidas PS5")
     app.setDesktopFileName("partidas-ps5")

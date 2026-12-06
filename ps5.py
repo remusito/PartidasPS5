@@ -9,12 +9,14 @@ import os
 import shutil
 import socket
 import sqlite3
+import sys
 import tempfile
 import time
 from datetime import datetime
 from pathlib import Path
 
-AQUI = Path(__file__).resolve().parent
+# En el .exe de Windows (PyInstaller) los archivos van en sys._MEIPASS
+AQUI = Path(getattr(sys, "_MEIPASS", Path(__file__).resolve().parent))
 ELF = AQUI / "mounter.elf"
 PUERTO_MOUNTER = int(os.environ.get("PPS5_MOUNTER_PORT", 9090))
 PUERTO_ELFLDR = int(os.environ.get("PPS5_ELFLDR_PORT", 9021))
@@ -272,7 +274,7 @@ class FTP:
 # ── Utilidades locales ──────────────────────────────────────
 
 def nombre_seguro(s):
-    s = "".join(c if c.isalnum() or c in " -_.()[]" else "_" for c in s).strip()
+    s = "".join(c if c.isalnum() or c in " -_.()[]" else "_" for c in s).strip().rstrip(".")
     return s or "sin_nombre"
 
 

@@ -22,7 +22,10 @@ from PySide6.QtWidgets import (
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import ps5  # noqa: E402
 
-CONFIG = Path.home() / ".config" / "partidas-ps5" / "config.json"
+if sys.platform == "win32":
+    CONFIG = Path(os.environ.get("APPDATA", Path.home())) / "PartidasPS5" / "config.json"
+else:
+    CONFIG = Path.home() / ".config" / "partidas-ps5" / "config.json"
 COPIAS = Path.home() / "PartidasPS5" / "Copias"
 
 
@@ -457,7 +460,8 @@ class Ventana(QMainWindow):
         b_dir = dlg.addButton("Carpeta", QMessageBox.AcceptRole)
         dlg.addButton(QMessageBox.Cancel)
         dlg.exec()
-        inicio = str(Path.home() / "Descargas") if (Path.home() / "Descargas").exists() else str(Path.home())
+        inicio = next((str(d) for d in (Path.home() / "Descargas", Path.home() / "Downloads")
+                       if d.exists()), str(Path.home()))
         if dlg.clickedButton() == b_zip:
             ruta, _ = QFileDialog.getOpenFileName(self, "Elige el .zip de la partida",
                                                   inicio, "Comprimidos (*.zip)")
@@ -586,7 +590,10 @@ class Ventana(QMainWindow):
 
     def abrir_copias(self):
         COPIAS.mkdir(parents=True, exist_ok=True)
-        subprocess.Popen(["xdg-open", str(COPIAS)])
+        if sys.platform == "win32":
+            os.startfile(str(COPIAS))
+        else:
+            subprocess.Popen(["xdg-open", str(COPIAS)])
 
     def closeEvent(self, e):
         if self.ocupado:

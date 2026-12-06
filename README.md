@@ -1,6 +1,6 @@
 # Partidas PS5
 
-App sencilla para Linux que **carga, copia y restaura partidas guardadas de la PS5 por usuario**, sin tener que montar nada a mano ni pelearse con el FTP.
+App sencilla para **Windows y Linux** que **carga, copia y restaura partidas guardadas de la PS5 por usuario**, sin tener que montar nada a mano ni pelearse con el FTP.
 
 Pensada sobre todo para meter en el usuario de otra persona (por ejemplo, un hijo) una partida descargada al 100 %, sin tocar las partidas de los demás usuarios.
 
@@ -21,9 +21,19 @@ Para no estropear nada:
 - PS5 con jailbreak, con el **FTP** cargado (puerto 2121).
 - Para lanzar el Save Mounter: un cargador de payloads en el puerto 9021 (elfldr) **o** pldmgr. Si no hay cargador, la app ofrece instalarlo en pldmgr y después solo hay que lanzarlo desde allí.
 - El usuario de destino tiene que haber **guardado al menos una vez** en ese juego: la app sustituye una partida que ya existe, no crea una desde cero.
-- Linux con Python 3.10 o superior. En Ubuntu/Debian también hace falta `libxcb-cursor0`.
+- **Windows 10/11**, o **Linux** con Python 3.10 o superior (en Ubuntu/Debian también hace falta `libxcb-cursor0`).
 
 ## Instalación
+
+### Windows
+
+Descarga **`PartidasPS5.exe`** de la [última versión](https://github.com/remusito/PartidasPS5/releases/latest) y ábrelo. No necesita instalación.
+
+Si Windows SmartScreen avisa, pulsa «Más información» → «Ejecutar de todas formas» (el programa no está firmado). La primera vez, si el cortafuegos pregunta, permite el acceso a la red privada.
+
+Las copias de seguridad se guardan en `C:\Users\<tu usuario>\PartidasPS5\Copias`.
+
+### Linux
 
 ```bash
 git clone https://github.com/remusito/PartidasPS5

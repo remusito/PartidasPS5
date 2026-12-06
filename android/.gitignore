@@ -1,0 +1,7 @@
+build/
+.gradle/
+local.properties
+firma.properties
+*.jks
+app/build/
+.kotlin/

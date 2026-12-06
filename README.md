@@ -1,6 +1,6 @@
 # Partidas PS5
 
-App sencilla para **Windows y Linux** que **carga, copia y restaura partidas guardadas de la PS5 por usuario**, sin tener que montar nada a mano ni pelearse con el FTP.
+App sencilla para **Android, Windows y Linux** que **carga, copia y restaura partidas guardadas de la PS5 por usuario**, sin tener que montar nada a mano ni pelearse con el FTP.
 
 Pensada sobre todo para meter en el usuario de otra persona (por ejemplo, un hijo) una partida descargada al 100 %, sin tocar las partidas de los demás usuarios.
 
@@ -21,9 +21,15 @@ Para no estropear nada:
 - PS5 con jailbreak, con el **FTP** cargado (puerto 2121).
 - Para lanzar el Save Mounter: un cargador de payloads en el puerto 9021 (elfldr) **o** pldmgr. Si no hay cargador, la app ofrece instalarlo en pldmgr y después solo hay que lanzarlo desde allí.
 - El usuario de destino tiene que haber **guardado al menos una vez** en ese juego: la app sustituye una partida que ya existe, no crea una desde cero.
-- **Windows 10/11**, o **Linux** con Python 3.10 o superior (en Ubuntu/Debian también hace falta `libxcb-cursor0`).
+- **Android 7 o superior** (en la misma wifi que la PS5), **Windows 10/11**, o **Linux** con Python 3.10 o superior (en Ubuntu/Debian también hace falta `libxcb-cursor0`).
 
 ## Instalación
+
+### Android
+
+Descarga **`PartidasPS5.apk`** de la [última versión](https://github.com/remusito/PartidasPS5/releases/latest) y ábrelo en el móvil (tendrás que permitir instalar apps de esa fuente).
+
+Las copias de seguridad se guardan en el propio móvil (`Android/data/com.ruben.partidasps5/files/Copias`). Para cargar una partida descargada, elige el `.zip` o la carpeta desde el selector de archivos de Android.
 
 ### Windows
 
@@ -56,6 +62,7 @@ Usa el payload `mounter.elf` de [PS5 Save Mounter](https://github.com/n0llptr/Pl
 
 - `ps5.py`: comunicación con la consola (protocolo del payload en el puerto 9090 + FTP).
 - `partidas_ps5.py`: la ventana (PySide6).
+- `android/`: la app de Android (Kotlin + Jetpack Compose), con la misma lógica en `Ps5.kt`.
 - `pruebas/ps5_falsa.py`: PS5 simulada para probar sin consola (`pip install pyftpdlib`).
 
 ## Créditos
